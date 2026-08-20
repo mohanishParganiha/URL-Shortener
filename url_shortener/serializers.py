@@ -3,7 +3,7 @@ from .models import UserManager, URL, URLEntryClickLog
 from django.contrib.auth import get_user_model
 from services_v1.base62_encoder_service_v1 import generate_short_code
 from django.db import transaction, IntegrityError
-from uuid6 import uuid7
+import os
 
 User = get_user_model()
 
@@ -32,7 +32,7 @@ class UserSerializer(serializers.ModelSerializer):
         ]
 
 
-MAX_RETRIES = 5
+MAX_RETRIES = os.environ.get('MAX_RETRIES', 5)
 
 
 class URLSerializer(serializers.ModelSerializer):

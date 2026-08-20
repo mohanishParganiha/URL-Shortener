@@ -11,16 +11,6 @@ User = get_user_model()
 # Create your views here.
 
 
-class Login:
-    permission_classes = []
-    ...
-
-
-class Logout:
-    permission_classes = []
-    ...
-
-
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
 
