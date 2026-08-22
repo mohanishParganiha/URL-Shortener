@@ -219,3 +219,21 @@ __marimo__/
 
 #Agents file
 AGENTS.md
+
+#opencode files
+.opencode/
+
+#impeccable files
+PRODUCT.md
+
+# playwright
+.playwright-mcp/
+
+#impeccable
+.impeccable/
+
+#frontend
+frontend/
+
+#design.md
+DESIGN.md

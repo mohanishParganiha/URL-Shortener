@@ -83,6 +83,11 @@ Rate limiting will be applied in **two layers**:
   - `user` (FK to User, on delete CASCADE)
   - `date_create` (date) (auto_now_add)
 
+- **URLEntryClickLog model:**
+  - `id` (uuid) (pk)
+  - `short_code` (FK to URL, on delete CASCADE)
+  - `click_time` (datetime) (auto_now_add)
+
 - **User model:**
   - `id` (uuid)
   - `name` (str)

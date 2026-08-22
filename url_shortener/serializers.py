@@ -32,7 +32,7 @@ class UserSerializer(serializers.ModelSerializer):
         ]
 
 
-MAX_RETRIES = os.environ.get('MAX_RETRIES', 5)
+MAX_RETRIES = int(os.environ.get('MAX_RETRIES', 5))
 
 
 class URLSerializer(serializers.ModelSerializer):
@@ -50,6 +50,13 @@ class URLSerializer(serializers.ModelSerializer):
             'id', 'short_code', 'date_created'
         ]
 
+    def validate(self, attrs):
+        if URL.objects.filter(base_url=attrs['base_url']).exists():
+            raise serializers.ValidationError(
+                {'base_url': 'This URL has already been shortened.'}
+            )
+        return attrs
+
     def create(self, validated_data):
         for _ in range(MAX_RETRIES):
             validated_data['short_code'] = generate_short_code(length=6)
@@ -58,7 +65,9 @@ class URLSerializer(serializers.ModelSerializer):
                     return URL.objects.create(**validated_data)
             except IntegrityError:
                 continue
-        raise serializers.ValidationError('could not create the URL')
+        raise serializers.ValidationError(
+            {'short_code': 'Could not generate a unique short code. Try again.'}
+        )
 
 
 class URLEntryClickLogSerializer(serializers.ModelSerializer):

@@ -46,8 +46,8 @@ class User(AbstractBaseUser, PermissionsMixin):
 class URL(models.Model):
     """ URL model"""
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
-    base_url = models.TextField(unique=True, null=False, blank=False)
-    short_code = models.TextField(unique=True, null=False, blank=False)
+    base_url = models.CharField(max_length=2048, unique=True, null=False, blank=False)
+    short_code = models.CharField(max_length=6, unique=True, null=False, blank=False)
     user = models.ForeignKey(
         User, on_delete=models.CASCADE, blank=False, null=False)
     date_created = models.DateTimeField(auto_now_add=True)
