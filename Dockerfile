@@ -31,4 +31,4 @@ EXPOSE 8000
 ENTRYPOINT [ "python", "manage.py" ]
 
 # CMD
-CMD [ "runserver", "0.0.0.0:8000" ]
+CMD CMD [ "gunicorn","config.wsgi:application" , "-c", "gunicorn_config.py"]
