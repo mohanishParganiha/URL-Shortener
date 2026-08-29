@@ -1,0 +1,13 @@
+.git
+.gitignore
+.agents
+.impeccable
+.opencode
+.playwright-mcp
+frontend/
+AGENTS.md
+.env
+LICENSE
+DESIGN.md
+PRODUCT.md
+README.md
